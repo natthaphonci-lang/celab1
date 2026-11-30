@@ -2,13 +2,17 @@
   "name": "natthaphonci-lang",
   "role": "นักศึกษาวิศวกรรมคอมพิวเตอร์",
   "accent": "#3b82f6",
-  "tagline": "Passionate about Systems, Web Performance & Networks",
+  "tagline": "กำลังหัดใช้ Git บนเครื่องตัวเอง",
   "about": "นักศึกษาวิศวกรรมคอมพิวเตอร์ที่สนใจด้านการพัฒนาเว็บ ประสิทธิภาพระบบ และเครือข่ายคอมพิวเตอร์",
-  "now": [
-    "กำลังศึกษา Web Performance API และ Browser Rendering Pipeline",
-    "กำลังทำโปรเจกต์พัฒนา Personal Portfolio ด้วย HTML/CSS/JS ล้วน",
-    "เตรียมตัวสำหรับการเรียนและโปรเจกต์ในระดับชั้นปี"
-  ],
+  "learning": [
+  "กำลังศึกษา Web Performance API และ Browser Rendering Pipeline",
+  "กำลังทำโปรเจกต์พัฒนา Personal Portfolio ด้วย HTML/CSS/JS ล้วน",
+  "เตรียมตัวสำหรับการเรียนและโปรเจกต์ในระดับชั้นปีนี้",
+  "สั่งงานคอมพิวเตอร์ด้วยคำสั่งใน Git Bash",
+  "เขียนโปรแกรม Python สร้าง QR code",
+  "บันทึกงานทีละขั้นด้วย Git",
+  "การใช้ Terminal"
+],
   "links": [
     {
       "label": "GitHub",
