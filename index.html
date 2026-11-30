@@ -254,12 +254,156 @@ footer p{ margin:0 }
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  HEAD
 /* แบ่งข้อความเป็นตัวอักษรที่เห็นบนจอ สระและวรรณยุกต์ไทยจะติดไปกับพยัญชนะ ไม่แยกหลุด */
 function letters(text) {
   if (window.Intl && Intl.Segmenter) {
     return [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text)].map(s => s.segment);
   }
   return Array.from(text);
+}
+
+fetch('profile.json')
+  .then((res) => {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  })
+  .then(render)
+  .catch((err) => {
+    $('name').textContent = 'โหลด profile.json ไม่สำเร็จ';
+    $('tagline').textContent = String(err);
+    $('about').textContent =
+      'หากเปิดไฟล์นี้ด้วยการดับเบิลคลิกจากเครื่อง (URL ขึ้นต้นด้วย file://) ' +
+      'browser จะบล็อกการอ่านไฟล์อื่นตามกฎ same-origin ' +
+      'ให้เปิดผ่าน URL ของ GitHub Pages แทน';
+  });
+
+function render(p) {
+  document.title = p.name || 'เว็บไซต์ของฉัน';
+  if (p.accent) document.documentElement.style.setProperty('--accent', p.accent);
+
+  $('role').textContent = p.role || '';
+  $('name').textContent = p.name || '';
+  $('tagline').textContent = p.tagline || '';
+  $('about').textContent = p.about || '';
+
+  $('now').innerHTML = '';
+  (p.learning || []).forEach((item) => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    $('now').appendChild(li);
+  });
+
+  $('links').innerHTML = '';
+  (p.links || []).forEach((link) => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.textContent = link.label;
+    a.rel = 'noopener noreferrer';
+    const li = document.createElement('li');
+    li.appendChild(a);
+    $('links').appendChild(li);
+  });
+}
+>>>>>>> 26d1f32 (Add terminal to learning list)HEAD
+/* แบ่งข้อความเป็นตัวอักษรที่เห็นบนจอ สระและวรรณยุกต์ไทยจะติดไปกับพยัญชนะ ไม่แยกหลุด */
+function letters(text) {
+  if (window.Intl && Intl.Segmenter) {
+    return [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text)].map(s => s.segment);
+  }
+  return Array.from(text);
+=======
+fetch('profile.json')
+  .then((res) => {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  })
+  .then(render)
+  .catch((err) => {
+    $('name').textContent = 'โหลด profile.json ไม่สำเร็จ';
+    $('tagline').textContent = String(err);
+    $('about').textContent =
+      'หากเปิดไฟล์นี้ด้วยการดับเบิลคลิกจากเครื่อง (URL ขึ้นต้นด้วย file://) ' +
+      'browser จะบล็อกการอ่านไฟล์อื่นตามกฎ same-origin ' +
+      'ให้เปิดผ่าน URL ของ GitHub Pages แทน';
+  });
+
+function render(p) {
+  document.title = p.name || 'เว็บไซต์ของฉัน';
+  if (p.accent) document.documentElement.style.setProperty('--accent', p.accent);
+
+  $('role').textContent = p.role || '';
+  $('name').textContent = p.name || '';
+  $('tagline').textContent = p.tagline || '';
+  $('about').textContent = p.about || '';
+
+ $('now').innerHTML = '';
+(p.learning || []).forEach((item) => {
+  const li = document.createElement('li');
+  li.textContent = item;
+  $('now').appendChild(li);
+});
+
+  $('links').innerHTML = '';
+  (p.links || []).forEach((link) => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.textContent = link.label;
+    a.rel = 'noopener noreferrer';
+    const li = document.createElement('li');
+    li.appendChild(a);
+    $('links').appendChild(li);
+  });
+>>>>>>> 26d1f32 (Add terminal to learning list)HEAD
+/* แบ่งข้อความเป็นตัวอักษรที่เห็นบนจอ สระและวรรณยุกต์ไทยจะติดไปกับพยัญชนะ ไม่แยกหลุด */
+function letters(text) {
+  if (window.Intl && Intl.Segmenter) {
+    return [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text)].map(s => s.segment);
+  }
+  return Array.from(text);
+=======
+fetch('profile.json')
+  .then((res) => {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  })
+  .then(render)
+  .catch((err) => {
+    $('name').textContent = 'โหลด profile.json ไม่สำเร็จ';
+    $('tagline').textContent = String(err);
+    $('about').textContent =
+      'หากเปิดไฟล์นี้ด้วยการดับเบิลคลิกจากเครื่อง (URL ขึ้นต้นด้วย file://) ' +
+      'browser จะบล็อกการอ่านไฟล์อื่นตามกฎ same-origin ' +
+      'ให้เปิดผ่าน URL ของ GitHub Pages แทน';
+  });
+
+function render(p) {
+  document.title = p.name || 'เว็บไซต์ของฉัน';
+  if (p.accent) document.documentElement.style.setProperty('--accent', p.accent);
+
+  $('role').textContent = p.role || '';
+  $('name').textContent = p.name || '';
+  $('tagline').textContent = p.tagline || '';
+  $('about').textContent = p.about || '';
+
+ $('now').innerHTML = '';
+(p.learning || []).forEach((item) => {
+  const li = document.createElement('li');
+  li.textContent = item;
+  $('now').appendChild(li);
+});
+
+  $('links').innerHTML = '';
+  (p.links || []).forEach((link) => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.textContent = link.label;
+    a.rel = 'noopener noreferrer';
+    const li = document.createElement('li');
+    li.appendChild(a);
+    $('links').appendChild(li);
+  });
+>>>>>>> 26d1f32 (Add terminal to learning list)
 }
 
 /* ---------- 0) ถ้ากล่อง ME เขียนผิด หน้าเว็บจะขึ้นกล่องนี้แทน ---------- */
